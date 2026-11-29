@@ -1,0 +1,33 @@
+name: 问卷星-网页
+version: 1
+# 初始坐标按 1080x2340 估算，必须真机校准后使用
+
+match:
+  packages:
+    - com.android.chrome
+    - com.microsoft.emmx
+    - com.wjx.android
+  hint_text:
+    - 单选题
+    - 多选题
+    - 填空题
+    - 问卷
+
+regions:
+  question: [0.06, 0.16, 0.94, 0.32]
+  options:  [0.06, 0.34, 0.94, 0.76]
+
+extract:
+  option_pattern: '^[A-D][.、．\s]'
+  strip_question_no: true
+
+click:
+  mode: coordinate
+  offset_y: 0
+
+flow:
+  auto_next: true
+  next_text: [下一页, 下一题, 继续]
+  submit_text: [提交, 提交问卷, 完成]
+  timeout_ms: 8000
+  jitter_ms: [300, 800]

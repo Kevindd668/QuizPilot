@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Android 9（API 28）起默认禁止明文 HTTP。
+    万能题库的接口是 http://lyck6.cn/...（不是 https），
+    不开这个白名单会直接抛：
+      CLEARTEXT communication to lyck6.cn not permitted by network security policy
+    这里只放行题库相关的域名，其他仍然强制 HTTPS。
+-->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">lyck6.cn</domain>
+        <domain includeSubdomains="true">icodef.com</domain>
+        <domain includeSubdomains="true">cx.icodef.com</domain>
+    </domain-config>
+</network-security-config>

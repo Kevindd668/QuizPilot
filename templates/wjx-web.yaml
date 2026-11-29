@@ -1,0 +1,41 @@
+name: 问卷星-网页
+version: 2
+# 适配「一屏多题」的长问卷：只框住当前屏幕最上面那一题
+# 基准机型 vivo X27 / 1080x2340 @480dpi（已实测标定）
+
+match:
+  packages:
+    - com.android.chrome
+    - com.microsoft.emmx
+    - com.wjx.android
+    - com.tencent.mobileqq      # QQ 内置浏览器（X5）
+    - com.tencent.mm           # 微信内置浏览器
+    - com.UCMobile             # UC
+    - com.quark.browser        # 夸克
+  hint_text:
+    - 单选题
+    - 多选题
+    - 填空题
+    - 判断题
+
+regions:
+  # 实测标定（vivo X27 / 1080x2340）：滚到页顶后，第一题题干在 y 563~600，
+  # 四个选项在 y 675~1157。x 左边界让到 0.10 是避开左侧悬浮球。
+  question: [0.04, 0.225, 0.96, 0.285]
+  options:  [0.10, 0.285, 0.95, 0.50]
+
+extract:
+  # 问卷星选项没有 A./B. 前缀，靠行距分组
+  option_pattern: '^[A-D][.、．\s]'
+  strip_question_no: true
+
+click:
+  mode: coordinate
+  offset_y: 0
+
+flow:
+  auto_next: true
+  next_text: [下一题, 下一页, 继续]
+  submit_text: [提交, 提交问卷, 完成]
+  timeout_ms: 8000
+  jitter_ms: [300, 800]

@@ -1,0 +1,33 @@
+name: 学习通-作业
+version: 1
+# X5 内核页面，行距大、底部有作答栏；选项区需下探到 0.82
+# 初始坐标按 1080x2340 估算，必须真机校准后使用
+
+match:
+  packages:
+    - com.chaoxing.mobile
+  hint_text:
+    - 章节测验
+    - 作业详情
+    - 单选题
+    - 判断题
+
+regions:
+  question: [0.04, 0.20, 0.96, 0.44]
+  options:  [0.04, 0.46, 0.96, 0.82]
+
+extract:
+  option_pattern: '^[A-D][.、．\s]'
+  strip_question_no: true
+
+click:
+  mode: coordinate
+  offset_y: 0
+  gap: 140
+
+flow:
+  auto_next: true
+  next_text: [下一题, 下一节]
+  submit_text: [提交, 交卷]
+  timeout_ms: 12000
+  jitter_ms: [500, 1200]

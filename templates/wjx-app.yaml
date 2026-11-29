@@ -1,0 +1,32 @@
+name: 问卷星-App
+version: 1
+# App 内 H5 容器，顶部有标题栏，题干区整体下移；字号小于网页版
+# 初始坐标按 1080x2340 估算，必须真机校准后使用
+
+match:
+  packages:
+    - com.wjx.android
+  hint_text:
+    - 单选题
+    - 多选题
+    - 我的问卷
+
+regions:
+  question: [0.05, 0.20, 0.95, 0.38]
+  options:  [0.05, 0.40, 0.95, 0.80]
+
+extract:
+  option_pattern: '^[A-D][.、．\s]'
+  strip_question_no: true
+
+click:
+  mode: coordinate
+  offset_y: 0
+  gap: 132
+
+flow:
+  auto_next: true
+  next_text: [下一页, 下一题]
+  submit_text: [提交, 完成]
+  timeout_ms: 10000
+  jitter_ms: [400, 900]
